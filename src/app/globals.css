@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 13 53% 3%;
+  --foreground: 40 28% 75%;
+  --card: 13 50% 4%;
+  --card-foreground: 40 28% 75%;
+  --popover: 13 50% 4%;
+  --popover-foreground: 40 28% 75%;
+  --primary: 12 80% 40%;
+  --primary-foreground: 0 85.7% 97.3%;
+  --secondary: 13 20% 10%;
+  --secondary-foreground: 40 28% 75%;
+  --muted: 13 20% 10%;
+  --muted-foreground: 40 16% 52%;
+  --accent: 11 99% 50%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 20 18% 15%;
+  --input: 20 18% 20%;
+  --ring: 11 99% 50%;
+  --radius: 1rem;
+  --info: 204 33% 64%;
+  --warn: 41 58% 60%;
+  --row-hover: #100a08;
+  --card-surface: #0A0403;
+}
+
+html.light {
+  --background: 36 33% 97%;
+  --foreground: 18 24% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 18 24% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 18 24% 14%;
+  --primary: 11 92% 46%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 34 24% 92%;
+  --secondary-foreground: 18 24% 14%;
+  --muted: 34 24% 92%;
+  --muted-foreground: 18 14% 44%;
+  --accent: 11 92% 46%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 30 16% 86%;
+  --input: 30 16% 82%;
+  --ring: 11 92% 46%;
+  --row-hover: #f1ebe1;
+  --card-surface: #ffffff;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  cursor: default;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  color: #e6c5c5;
+  background-color: #ff2e0180;
+}
+
+html.light ::selection {
+  color: #ffffff;
+  background-color: #e63912;
+}

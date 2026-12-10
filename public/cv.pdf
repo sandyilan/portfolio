@@ -1,0 +1,81 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >> endobj
+7 0 obj << /Length 6588 >> stream
+0 0 0 rg 0.05 g BT /F2 18.0 Tf 1 0 0 1 195.0 748.0 Tm (SABARISH SANDILYAN) Tj ET
+0 0 0 rg 0.20 g BT /F1 8.2 Tf 1 0 0 1 48.0 730.0 Tm (+91 9080111761  |  sabarish.sandilyan12@gmail.com  |  linkedin.com/in/sandyilan  |  github.com/sandyilan  |  x.com/sandyilan) Tj ET
+0.15 G 0.80 w 44.0 723.0 m 568.0 723.0 l S
+0 0 0 rg 0.10 g BT /F2 10.0 Tf 1 0 0 1 44.0 700.0 Tm (EDUCATION) Tj ET
+0.35 G 0.50 w 44.0 697.0 m 568.0 697.0 l S
+0 0 0 rg 0.05 g BT /F2 9.5 Tf 1 0 0 1 44.0 685.0 Tm (Vellore Institute of Technology - Andhra Pradesh) Tj ET
+0 0 0 rg 0.20 g BT /F1 9.0 Tf 1 0 0 1 456.0 685.0 Tm (Andhra Pradesh, India) Tj ET
+0 0 0 rg 0.20 g BT /F3 9.0 Tf 1 0 0 1 44.0 674.0 Tm (Bachelor of Technology in Computer Science and Engineering) Tj ET
+0 0 0 rg 0.20 g BT /F3 9.0 Tf 1 0 0 1 456.0 674.0 Tm (2023 - 2027 \(Expected\)) Tj ET
+0 0 0 rg 0.05 g BT /F2 9.5 Tf 1 0 0 1 44.0 661.0 Tm (Velammal Bodhi Campus) Tj ET
+0 0 0 rg 0.20 g BT /F1 9.0 Tf 1 0 0 1 476.0 661.0 Tm (Tamil Nadu, India) Tj ET
+0 0 0 rg 0.20 g BT /F3 9.0 Tf 1 0 0 1 44.0 650.0 Tm (Higher Secondary Education \(Computer Science and Mathematics\)) Tj ET
+0 0 0 rg 0.20 g BT /F3 9.0 Tf 1 0 0 1 456.0 650.0 Tm (Completed before 2023) Tj ET
+0 0 0 rg 0.10 g BT /F2 10.0 Tf 1 0 0 1 44.0 634.0 Tm (PROJECTS) Tj ET
+0.35 G 0.50 w 44.0 631.0 m 568.0 631.0 l S
+0 0 0 rg 0.05 g BT /F2 9.5 Tf 1 0 0 1 44.0 619.0 Tm (Customer Data Onboarding Platform \(DataBridge\)) Tj ET
+0 0 0 rg 0.25 g BT /F3 8.6 Tf 1 0 0 1 44.0 608.5 Tm (Python, FastAPI, PostgreSQL, pandas/Polars, Streamlit, Docker) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 597.0 Tm (- Built a platform to onboard messy customer CSV/Excel exports \(inconsistent columns, dates, duplicates\) into a clean Postgres system.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 586.5 Tm (- Implemented file upload, schema detection, and column mapping with LLM-suggested mappings confirmed by a human reviewer.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 576.0 Tm (- Designed validation and cleaning rules with clear error reports written for non-technical customers.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 565.5 Tm (- Created a re-runnable, logged pipeline and a dashboard showing data quality and key metrics \(synthetic data\).) Tj ET
+0 0 0 rg 0.05 g BT /F2 9.5 Tf 1 0 0 1 44.0 551.0 Tm (Agentic Ops Assistant with Enterprise Integrations \(ResolveAI\)) Tj ET
+0 0 0 rg 0.25 g BT /F3 8.6 Tf 1 0 0 1 44.0 540.5 Tm (Python, Claude API, LangGraph, pgvector, FastAPI) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 529.0 Tm (- Built an AI agent with tool use across mock Zendesk/Jira, CRM, and a pgvector RAG knowledge base to triage tickets and escalate.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 518.5 Tm (- Added human-in-the-loop approval for risky actions, along with guardrails and permission scoping.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 508.0 Tm (- Developed an evaluation harness with a golden dataset, automated scoring, and regression tests for prompt and model changes.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 497.5 Tm (- Instrumented traces, cost, and latency with Langfuse/OpenTelemetry; tracked resolution time, accuracy, and escalation rate.) Tj ET
+0 0 0 rg 0.05 g BT /F2 9.5 Tf 1 0 0 1 44.0 483.0 Tm (Deployable-in-Customer-Environment AI Platform \(DocSure\)) Tj ET
+0 0 0 rg 0.25 g BT /F3 8.6 Tf 1 0 0 1 44.0 472.5 Tm (Python, Kubernetes, Terraform, Keycloak, Grafana) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 461.0 Tm (- Built a document-intelligence system \(claims, invoices, contracts\) with OCR, structured extraction, confidence scores, and UI.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 450.5 Tm (- Designed a multi-tenant architecture with RBAC, OIDC SSO via Keycloak, and audit logs for regulated environments.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 440.0 Tm (- Packaged deployment with Helm/Kubernetes and Terraform, configurable for a self-hosted model \(vLLM/Ollama\) or API.) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 429.5 Tm (- Set up CI/CD, Prometheus/Grafana monitoring and alerting, plus a runbook and architecture/security docs for IT teams.) Tj ET
+0 0 0 rg 0.10 g BT /F2 10.0 Tf 1 0 0 1 44.0 409.0 Tm (CERTIFICATIONS) Tj ET
+0.35 G 0.50 w 44.0 406.0 m 568.0 406.0 l S
+0 0 0 rg 0.05 g BT /F2 9.0 Tf 1 0 0 1 44.0 394.0 Tm (Generative AI and Artificial Intelligence \(AI\) for Leaders - Udemy) Tj ET
+0 0 0 rg 0.20 g BT /F1 8.8 Tf 1 0 0 1 520.0 394.0 Tm (May 2025) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 383.5 Tm (- Covered fundamentals of Generative AI, practical AI applications, and leadership-focused AI adoption.) Tj ET
+0 0 0 rg 0.05 g BT /F2 9.0 Tf 1 0 0 1 44.0 371.5 Tm (Python 101 for Data Science - Cognitive Class \(IBM Developer Skills Network\)) Tj ET
+0 0 0 rg 0.20 g BT /F1 8.8 Tf 1 0 0 1 520.0 371.5 Tm (Mar 2024) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 361.0 Tm (- Learned Python fundamentals and introductory data science concepts.) Tj ET
+0 0 0 rg 0.05 g BT /F2 9.0 Tf 1 0 0 1 44.0 349.0 Tm (C, C++ and PHP: Comprehensive Programming Bootcamp - Udemy) Tj ET
+0 0 0 rg 0.20 g BT /F1 8.8 Tf 1 0 0 1 520.0 349.0 Tm (May 2025) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.4 Tf 1 0 0 1 52.0 338.5 Tm (- Covered programming fundamentals and multi-language development practices.) Tj ET
+0 0 0 rg 0.10 g BT /F2 10.0 Tf 1 0 0 1 44.0 320.5 Tm (TECHNICAL SKILLS) Tj ET
+0.35 G 0.50 w 44.0 317.5 m 568.0 317.5 l S
+0 0 0 rg 0.05 g BT /F2 8.8 Tf 1 0 0 1 44.0 305.5 Tm (Languages:) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.8 Tf 1 0 0 1 124.0 305.5 Tm (Python, TypeScript, SQL) Tj ET
+0 0 0 rg 0.05 g BT /F2 8.8 Tf 1 0 0 1 44.0 294.0 Tm (Backend & Data:) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.8 Tf 1 0 0 1 124.0 294.0 Tm (FastAPI, REST APIs, PostgreSQL, pgvector, pandas, Polars, Streamlit, React) Tj ET
+0 0 0 rg 0.05 g BT /F2 8.8 Tf 1 0 0 1 44.0 282.5 Tm (AI / LLM:) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.8 Tf 1 0 0 1 124.0 282.5 Tm (Claude API \(Tool Use\), LangGraph, RAG, LLM Evaluation Harnesses, Guardrails, OCR, vLLM, Ollama) Tj ET
+0 0 0 rg 0.05 g BT /F2 8.8 Tf 1 0 0 1 44.0 271.0 Tm (Cloud / DevOps:) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.8 Tf 1 0 0 1 124.0 271.0 Tm (Docker, Kubernetes \(kind/k3s\), Helm, Terraform, CI/CD) Tj ET
+0 0 0 rg 0.05 g BT /F2 8.8 Tf 1 0 0 1 44.0 259.5 Tm (Security:) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.8 Tf 1 0 0 1 124.0 259.5 Tm (RBAC, SSO \(OIDC\), Keycloak, Audit Logging, Multi-Tenancy) Tj ET
+0 0 0 rg 0.05 g BT /F2 8.8 Tf 1 0 0 1 44.0 248.0 Tm (Observability:) Tj ET
+0 0 0 rg 0.15 g BT /F1 8.8 Tf 1 0 0 1 124.0 248.0 Tm (Langfuse, OpenTelemetry, Prometheus, Grafana) Tj ET
+endstream endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000261 00000 n 
+0000000331 00000 n 
+0000000406 00000 n 
+0000000484 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+7124
+%%EOF
