@@ -147,7 +147,7 @@ export default function DitheredFooter({
 
             <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-12 px-6 pb-16 pt-16 sm:gap-x-10 sm:px-8 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
                 <div className="col-span-2 md:col-span-1">
-                    <a href={brandHref} className={`rounded-sm text-base font-semibold tracking-tight ${focus}`}>{brand}</a>
+                    <a href={brandHref} className={`cursor-pointer rounded-sm text-base font-semibold tracking-tight ${focus}`}>{brand}</a>
                     <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">{tagline}</p>
 
                     <form className="mt-8 max-w-sm" onSubmit={submit}>
@@ -165,7 +165,7 @@ export default function DitheredFooter({
                             />
                             <button
                                 disabled={state === "sending"}
-                                className={`h-10 shrink-0 rounded-md bg-foreground px-4 text-sm font-medium text-background transition hover:opacity-90 active:scale-[0.97] disabled:opacity-60 ${focus} [@media(pointer:coarse)]:h-11`}
+                                className={`h-10 shrink-0 cursor-pointer rounded-md bg-foreground px-4 text-sm font-medium text-background transition hover:opacity-90 active:scale-[0.97] disabled:cursor-default disabled:opacity-60 ${focus} [@media(pointer:coarse)]:h-11`}
                             >
                                 {state === "sending" ? "Subscribing…" : "Subscribe"}
                             </button>
@@ -183,7 +183,7 @@ export default function DitheredFooter({
                         <ul className="mt-4 space-y-3 [@media(pointer:coarse)]:space-y-0">
                             {col.links.map((l) => (
                                 <li key={l.label}>
-                                    <a href={l.href} className={`rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground ${focus} ${coarse}`}>{l.label}</a>
+                                    <a href={l.href} className={`cursor-pointer rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground ${focus} ${coarse}`}>{l.label}</a>
                                 </li>
                             ))}
                         </ul>
@@ -208,10 +208,10 @@ export default function DitheredFooter({
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                         <p>{copyright}</p>
                         {legal.map((l) => (
-                            <a key={l.label} href={l.href} className={`rounded-sm transition-colors hover:text-foreground ${focus} ${coarse}`}>{l.label}</a>
+                            <a key={l.label} href={l.href} className={`cursor-pointer rounded-sm transition-colors hover:text-foreground ${focus} ${coarse}`}>{l.label}</a>
                         ))}
                         {status && (
-                            <a href={status.href} className={`inline-flex items-center gap-2 rounded-sm transition-colors hover:text-foreground ${focus} ${coarse}`}>
+                            <a href={status.href} className={`inline-flex cursor-pointer items-center gap-2 rounded-sm transition-colors hover:text-foreground ${focus} ${coarse}`}>
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
                                 {status.label}
                             </a>
@@ -223,13 +223,13 @@ export default function DitheredFooter({
                                 key={s.label}
                                 href={s.href}
                                 aria-label={s.label}
-                                className={`grid h-9 w-9 place-items-center rounded-md transition-colors hover:bg-foreground/5 hover:text-foreground ${focus} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
+                                className={`grid h-9 w-9 cursor-pointer place-items-center rounded-md transition-colors hover:bg-foreground/5 hover:text-foreground ${focus} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
                             >
                                 {s.icon}
                             </a>
                         ))}
                         <span className="mx-2 h-4 w-px bg-border" aria-hidden="true" />
-                        <button type="button" onClick={toTop} className={`inline-flex items-center gap-1.5 rounded-sm px-1 transition-colors hover:text-foreground ${focus} ${coarse}`}>
+                        <button type="button" onClick={toTop} className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-1 transition-colors hover:text-foreground ${focus} ${coarse}`}>
                             Back to top
                             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
                         </button>

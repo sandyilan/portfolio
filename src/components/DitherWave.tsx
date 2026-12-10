@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import * as THREE from "three";
 
 const vertexShader = `
@@ -160,8 +160,19 @@ function start2DFallback(
   disableEdgeFade: boolean,
   disableAnimation: boolean,
   enableMouseInteraction: boolean,
-  mouseRadius: number
+  mouseRadius: number,
+  syncRef: React.MutableRefObject<
+    ((w: [number, number, number], b: [number, number, number], l: boolean) => void) | null
+  >
 ) {
+  let curWave = waveColor;
+  let curBg = bgColor;
+  let curLight = isLight;
+  syncRef.current = (w, b, l) => {
+    curWave = w;
+    curBg = b;
+    curLight = l;
+  };
   const canvas = document.createElement("canvas");
   canvas.style.display = "block";
   canvas.style.width = "100%";
@@ -247,16 +258,16 @@ function start2DFallback(
           b = 0,
           a = 255;
 
-        if (isLight) {
+        if (curLight) {
           const q = quant(Math.min(1, f * 0.72)) / 255;
-          r = Math.round((bgColor[0] + (waveColor[0] - bgColor[0]) * q * 0.68) * 255);
-          g = Math.round((bgColor[1] + (waveColor[1] - bgColor[1]) * q * 0.68) * 255);
-          b = Math.round((bgColor[2] + (waveColor[2] - bgColor[2]) * q * 0.68) * 255);
+          r = Math.round((curBg[0] + (curWave[0] - curBg[0]) * q * 0.68) * 255);
+          g = Math.round((curBg[1] + (curWave[1] - curBg[1]) * q * 0.68) * 255);
+          b = Math.round((curBg[2] + (curWave[2] - curBg[2]) * q * 0.68) * 255);
           a = Math.round(Math.min(1, q / 0.05) * 255);
         } else {
-          const rBase = bgColor[0] + (waveColor[0] - bgColor[0]) * f;
-          const gBase = bgColor[1] + (waveColor[1] - bgColor[1]) * f;
-          const bBase = bgColor[2] + (waveColor[2] - bgColor[2]) * f;
+          const rBase = curBg[0] + (curWave[0] - curBg[0]) * f;
+          const gBase = curBg[1] + (curWave[1] - curBg[1]) * f;
+          const bBase = curBg[2] + (curWave[2] - curBg[2]) * f;
           r = quant(rBase);
           g = quant(gBase);
           b = quant(bBase);
@@ -325,6 +336,13 @@ export default function DitherWave({
   disableEdgeFade = false,
 }: DitherWaveProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const webglSyncRef = useRef<
+    ((w: [number, number, number], b: [number, number, number], l: boolean) => void) | null
+  >(null);
+
+  useLayoutEffect(() => {
+    webglSyncRef.current?.(waveColor, bgColor, isLight);
+  }, [waveColor, bgColor, isLight]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -345,7 +363,8 @@ export default function DitherWave({
         disableEdgeFade,
         disableAnimation,
         enableMouseInteraction,
-        mouseRadius
+        mouseRadius,
+        webglSyncRef
       );
     }
 
@@ -439,7 +458,15 @@ export default function DitherWave({
 
     renderFrame();
 
+    webglSyncRef.current = (w, b, l) => {
+      uniforms.waveColor.value.set(...w);
+      uniforms.bgColor.value.set(...b);
+      uniforms.isLight.value = l ? 1 : 0;
+      renderer.render(scene, camera);
+    };
+
     return () => {
+      webglSyncRef.current = null;
       cancelAnimationFrame(frameId);
       observer.disconnect();
       if (enableMouseInteraction) {
@@ -453,17 +480,15 @@ export default function DitherWave({
         container.removeChild(renderer.domElement);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    bgColor,
     colorNum,
     disableAnimation,
     disableEdgeFade,
     enableMouseInteraction,
-    isLight,
     mouseRadius,
     pixelSize,
     waveAmplitude,
-    waveColor,
     waveFrequency,
     waveSpeed,
   ]);
