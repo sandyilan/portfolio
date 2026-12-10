@@ -22,16 +22,20 @@ export default function ThemeToggle() {
       }}
       aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
       title={isLight ? "Switch to dark theme" : "Switch to light theme"}
-      className="relative flex items-center justify-center p-1.5 rounded-[6px] border border-foreground/[0.08] bg-foreground/[0.03] text-foreground/55 hover:text-foreground hover:border-foreground/[0.15] active:scale-[0.94] transition-[color,border-color,background-color,scale] duration-200 ease-out"
+      className="group relative flex items-center justify-center p-1.5 rounded-[6px] text-foreground/45 hover:text-foreground active:scale-[0.94] transition-[color,transform] duration-300 ease-out"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[6px] border border-foreground/[0.12] bg-foreground/[0.06] backdrop-blur-md opacity-0 scale-90 transition-[opacity,transform] duration-300 ease-out group-hover:opacity-100 group-hover:scale-100"
+      />
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={theme}
-          initial={{ scale: 0.55, opacity: 0, rotate: -30 }}
+          initial={{ scale: 0.6, opacity: 0, rotate: -25 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
-          exit={{ scale: 0.55, opacity: 0, rotate: 30 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-center"
+          exit={{ scale: 0.6, opacity: 0, rotate: 25 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 flex items-center justify-center"
         >
           {isLight ? (
             <svg

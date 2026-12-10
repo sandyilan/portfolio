@@ -71,7 +71,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.add("theme-zoom");
       setTimeout(() => {
         root.classList.remove("theme-zoom");
-      }, 420);
+      }, 780);
     }
 
     setThemeState(next);
