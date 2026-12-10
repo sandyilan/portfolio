@@ -5,10 +5,15 @@ import { flushSync } from "react-dom";
 
 export type Theme = "dark" | "light";
 
+interface ThemeOrigin {
+  x: number;
+  y: number;
+}
+
 interface ThemeContextValue {
   theme: Theme;
-  toggleTheme: () => void;
-  setTheme: (theme: Theme) => void;
+  toggleTheme: (origin?: ThemeOrigin) => void;
+  setTheme: (theme: Theme, origin?: ThemeOrigin) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
@@ -34,8 +39,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     applyDomTheme(initial);
   }, []);
 
-  const setTheme = (next: Theme) => {
+  const setTheme = (next: Theme, origin?: ThemeOrigin) => {
     if (next === theme) return;
+
+    const root = document.documentElement;
+    const x = origin ? `${origin.x}px` : "85%";
+    const y = origin ? `${origin.y}px` : "15%";
+    root.style.setProperty("--theme-x", x);
+    root.style.setProperty("--theme-y", y);
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -55,20 +66,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (!prefersReduced) {
-      document.documentElement.classList.remove("theme-blink");
-      void document.documentElement.offsetWidth;
-      document.documentElement.classList.add("theme-blink");
+      root.classList.remove("theme-zoom");
+      void root.offsetWidth;
+      root.classList.add("theme-zoom");
       setTimeout(() => {
-        document.documentElement.classList.remove("theme-blink");
-      }, 450);
+        root.classList.remove("theme-zoom");
+      }, 420);
     }
 
     setThemeState(next);
     applyDomTheme(next);
   };
 
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+  const toggleTheme = (origin?: ThemeOrigin) => {
+    setTheme(theme === "dark" ? "light" : "dark", origin);
   };
 
   return (

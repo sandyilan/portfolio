@@ -12,28 +12,32 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => {
+      onClick={(e) => {
         playSound("click");
-        toggleTheme();
+        const rect = e.currentTarget.getBoundingClientRect();
+        toggleTheme({
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2,
+        });
       }}
       aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
       title={isLight ? "Switch to dark theme" : "Switch to light theme"}
-      className="inline-flex items-center gap-1.5 overflow-hidden rounded-[6px] border border-foreground/[0.08] bg-foreground/[0.03] px-2 py-1 text-[11px] text-foreground/55 hover:text-foreground hover:border-foreground/[0.15] active:scale-[0.96] transition-[color,border-color,background-color,scale] duration-200 ease-out"
+      className="relative flex items-center justify-center p-1.5 rounded-[6px] border border-foreground/[0.08] bg-foreground/[0.03] text-foreground/55 hover:text-foreground hover:border-foreground/[0.15] active:scale-[0.94] transition-[color,border-color,background-color,scale] duration-200 ease-out"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={theme}
-          initial={{ y: -8, opacity: 0, filter: "blur(3px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: 8, opacity: 0, filter: "blur(3px)" }}
+          initial={{ scale: 0.55, opacity: 0, rotate: -30 }}
+          animate={{ scale: 1, opacity: 1, rotate: 0 }}
+          exit={{ scale: 0.55, opacity: 0, rotate: 30 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-1.5"
+          className="flex items-center justify-center"
         >
           {isLight ? (
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
+              width="13"
+              height="13"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -46,8 +50,8 @@ export default function ThemeToggle() {
           ) : (
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
+              width="13"
+              height="13"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -59,7 +63,6 @@ export default function ThemeToggle() {
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
           )}
-          <span>{isLight ? "Dark" : "Light"}</span>
         </motion.span>
       </AnimatePresence>
     </button>

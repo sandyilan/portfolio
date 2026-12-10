@@ -129,45 +129,49 @@ html.light ::selection {
   background-color: #e63912;
 }
 
-/* Fresh top-to-down reveal when switching themes */
+/* Radial zoom-out expansion from clicked theme icon */
 ::view-transition-old(root) {
-  animation: none;
+  animation: theme-old-scale 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
   z-index: 1;
 }
 
 ::view-transition-new(root) {
   z-index: 9999;
-  animation: theme-sweep-down 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: theme-zoom-out 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes theme-sweep-down {
+@keyframes theme-old-scale {
   from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0% 0);
-  }
-}
-
-/* Fallback 2-blink pulse if View Transitions API is unavailable */
-html.theme-blink body {
-  animation: theme-blink-twice 420ms ease-in-out;
-}
-
-@keyframes theme-blink-twice {
-  0% {
+    transform: scale(1);
     opacity: 1;
   }
-  25% {
-    opacity: 0.35;
+  to {
+    transform: scale(0.97);
+    opacity: 0.85;
   }
-  50% {
-    opacity: 0.92;
+}
+
+@keyframes theme-zoom-out {
+  from {
+    clip-path: circle(0px at var(--theme-x, 85%) var(--theme-y, 15%));
   }
-  75% {
-    opacity: 0.45;
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 85%) var(--theme-y, 15%));
+  }
+}
+
+/* Fallback subtle zoom settle if View Transitions API is unavailable */
+html.theme-zoom body {
+  animation: theme-zoom-fallback 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-zoom-fallback {
+  0% {
+    transform: scale(0.985);
+    opacity: 0.7;
   }
   100% {
+    transform: scale(1);
     opacity: 1;
   }
 }
